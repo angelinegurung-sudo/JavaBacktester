@@ -9,6 +9,7 @@ public class Backtester {
         ArrayList<Double> closingPrices = new ArrayList<>();
         double cashBalance = 1000000.0;
         int sharePosition = 0;
+        int windowSize = 20;
 
         try {
             FileReader file = new FileReader("stock_data.csv");
@@ -31,8 +32,12 @@ public class Backtester {
         }
 
 
-        for (int i = 2; i < closingPrices.size(); i++) {
-            double sma = (closingPrices.get(i) + closingPrices.get(i - 1) + closingPrices.get(i - 2)) / 3.0;
+        for (int i = windowSize - 1; i < closingPrices.size(); i++) {
+            double sum =0.0;
+            for (int j = i - windowSize + 1; j <= i; j++) {
+                sum += closingPrices.get(j);
+            }
+            double sma = sum / windowSize;
             System.out.println("sma: " + sma);
             if (closingPrices.get(i) > sma) {
                 if (cashBalance > 0) {
