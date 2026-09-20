@@ -5,7 +5,7 @@ computed parameterised indicators and simulate execution logic for algorithmic t
 ## System Architecture & Features
 * **Data Ingestion Module:** Parsed CSV (comma-separated values) such as historical market pricing datasets (`stock_data.csv`) 
 using buffered input streams, allowing to handle row validation dynamically.
-* Implements a parameterised Simple Moving Average calculation that features a dynamic summation loop adapt to scale with any window size.
+* Implements a parameterised Simple Moving Average calculation that features a dynamic summation loop adapted to scale with any window size.
 ## Implementation Details
 * Developed using core object-oriented principles in Java.
 * Utilised `ArrayList` dynamic data structures for time-series closing price management.
